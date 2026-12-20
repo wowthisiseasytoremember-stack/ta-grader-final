@@ -1,0 +1,63 @@
+{
+  "system_prompt": "You are an answer-key assistant for general-education multiple-choice questions...\n(see ta_grader.py PERSONA constant for full prompt)",
+  "max_tokens": 300,
+  "temperature": 0.2,
+  "tesseract_path": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+  "tesseract_psm": 6,
+  "overlay_timeout_sec": 60,
+  "overlay_font_size": 18,
+  "max_overlay_width_px": 620,
+  "max_overlay_height_px": 280,
+  "hotkey_ocr": "ctrl+shift+z",
+  "hotkey_clip": "win+shift+c",
+  "hotkey_clear": "win+shift+v",
+  "hotkey_reshow": "win+shift+x",
+  "doppler_project": "",
+  "endpoints": [
+    {
+      "name": "nvidia-llama3.1-70b",
+      "url": "https://integrate.api.nvidia.com/v1/chat/completions",
+      "model": "meta/llama-3.1-70b-instruct",
+      "key_env": ["NVIDIA_API_KEY"],
+      "timeout_sec": 15,
+      "max_retries": 1,
+      "supports_response_format": false
+    },
+    {
+      "name": "yolo-auto",
+      "url": "https://yolo-auto.com/v1/chat/completions",
+      "model": "qwen3.6-35b-a3b",
+      "key_env": ["YOLO_AUTO_API_KEY", "YOLO_API_KEY"],
+      "timeout_sec": 15,
+      "max_retries": 1,
+      "supports_response_format": false
+    },
+    {
+      "name": "openrouter-nemotron",
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "model": "nvidia/nemotron-3-nano-30b-a3b:free",
+      "key_env": ["OPENROUTER_API_KEY", "OPENROUTER_API_KEY_2"],
+      "timeout_sec": 15,
+      "max_retries": 1,
+      "supports_response_format": true
+    },
+    {
+      "name": "gemini-flash-lite",
+      "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "model": "gemini-2.0-flash-lite",
+      "key_env": ["GEMINI_API_KEY"],
+      "timeout_sec": 10,
+      "max_retries": 1,
+      "supports_response_format": true
+    },
+    {
+      "name": "zen-mimo-free",
+      "url": "https://opencode.ai/zen/v1/chat/completions",
+      "model": "mimo-v2.5-free",
+      "key_env": ["OPENCODE_ZEN_API_KEY"],
+      "timeout_sec": 15,
+      "max_retries": 1,
+      "supports_response_format": false
+    }
+  ]
+}
