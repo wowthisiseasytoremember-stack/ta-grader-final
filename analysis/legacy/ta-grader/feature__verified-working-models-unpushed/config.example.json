@@ -1,0 +1,54 @@
+{
+  "system_prompt": "You are an answer-key assistant for general-education multiple-choice questions...\n(see ta_grader.py PERSONA constant for full prompt)",
+  "max_tokens": 500,
+  "temperature": 0.2,
+  "tesseract_path": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+  "tesseract_psm": 6,
+  "overlay_timeout_sec": 60,
+  "overlay_font_size": 18,
+  "max_overlay_width_px": 620,
+  "max_overlay_height_px": 280,
+  "hotkey_ocr": "ctrl+shift+z",
+  "hotkey_clip": "win+shift+c",
+  "hotkey_clear": "win+shift+v",
+  "hotkey_reshow": "win+shift+x",
+  "doppler_project": "",
+  "endpoints": [
+    {
+      "name": "gemini-flash-lite",
+      "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "model": "gemini-2.5-flash-lite",
+      "key_env": ["GEMINI_FLASH_KEY_2", "GEMINI_API_KEY"],
+      "timeout_sec": 15,
+      "max_retries": 1,
+      "supports_response_format": true
+    },
+    {
+      "name": "openrouter-gemma-4",
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "model": "google/gemma-4-26b-a4b-it:free",
+      "key_env": ["OPENROUTER_API_KEY", "OPENROUTER_API_KEY_2"],
+      "timeout_sec": 15,
+      "max_retries": 1,
+      "supports_response_format": false
+    },
+    {
+      "name": "openrouter-laguna",
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "model": "poolside/laguna-s-2.1:free",
+      "key_env": ["OPENROUTER_API_KEY", "OPENROUTER_API_KEY_2"],
+      "timeout_sec": 15,
+      "max_retries": 1,
+      "supports_response_format": false
+    },
+    {
+      "name": "mistral-default",
+      "url": "https://api.mistral.ai/v1/chat/completions",
+      "model": "mistral-small-latest",
+      "key_env": ["MISTRAL_API_KEY"],
+      "timeout_sec": 15,
+      "max_retries": 1,
+      "supports_response_format": true
+    }
+  ]
+}
