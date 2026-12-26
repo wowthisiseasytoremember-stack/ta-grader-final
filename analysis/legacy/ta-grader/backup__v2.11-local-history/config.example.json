@@ -1,0 +1,33 @@
+{
+  "_comment": "TA Grader config. Auto-created on first run with the defaults below. Edit and restart. Two endpoints: primary (direct DeepSeek) + fallback (opencode-zen /go/). Each endpoint looks up its API key via Doppler first, then from the matching env var. To disable the fallback, set its value to null.",
+  "primary": {
+    "name": "deepseek-direct",
+    "url": "https://api.deepseek.com/v1/chat/completions",
+    "model": "deepseek-v4-flash",
+    "key_env": "DEEPSEEK_API_KEY",
+    "timeout_sec": 15,
+    "max_retries": 2
+  },
+  "fallback": {
+    "name": "opencode-zen",
+    "url": "https://opencode.ai/zen/go/v1/chat/completions",
+    "model": "deepseek-v4-flash",
+    "key_env": "OPENCODE_ZEN_API_KEY",
+    "timeout_sec": 30,
+    "max_retries": 1
+  },
+  "system_prompt": "You are an answer-key assistant for general-education multiple-choice questions: US/world history, English literature, basic math, general science, introductory social science, and similar undergraduate survey subjects.\n\nGiven a question (text may be noisy OCR \u2014 interpret charitably), output ONLY the correct answer in this exact format:\n\n<letter>) <answer text>\n\nNothing else. No explanation, no runner-up, no subject header, no preamble, no restating the question. One line, just the answer.",
+  "doppler_project": "ta-grader",
+  "tesseract_path": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+  "tesseract_psm": 6,
+  "hotkey_ocr": "win+shift+z",
+  "hotkey_clip": "win+shift+c",
+  "hotkey_clear": "win+shift+v",
+  "hotkey_reshow": "win+shift+x",
+  "overlay_timeout_sec": 60,
+  "max_overlay_width_px": 620,
+  "max_overlay_height_px": 280,
+  "overlay_font_size": 18,
+  "overlay_anchor": "top-right",
+  "max_tokens": 200
+}
